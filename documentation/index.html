@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeetNova Documentation</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.7;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: #0f172a;
+      color: #fff;
+      padding: 28px 22px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+    }
+
+    .brand h1 {
+      font-size: 22px;
+    }
+
+    .brand p {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .nav a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 11px 12px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav a:hover {
+      background: rgba(37, 99, 235, 0.2);
+      color: #fff;
+    }
+
+    .content {
+      padding: 46px;
+      max-width: 1100px;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at top right, rgba(37, 99, 235, 0.18), transparent 32%),
+        linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      border-radius: 28px;
+      padding: 42px;
+      margin-bottom: 28px;
+      box-shadow: 0 28px 80px rgba(15, 23, 42, 0.18);
+    }
+
+    .hero h2 {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-width: 780px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.18);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.05);
+    }
+
+    h3 {
+      font-size: 24px;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+
+    h4 {
+      margin-top: 18px;
+      margin-bottom: 8px;
+      color: #1e293b;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: #475569;
+    }
+
+    ul,
+    ol {
+      padding-left: 24px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    code,
+    pre {
+      background: #020617;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      display: block;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    th,
+    td {
+      border: 1px solid #e2e8f0;
+      padding: 12px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .note {
+      background: #eff6ff;
+      border-left: 5px solid #2563eb;
+      padding: 14px 16px;
+      border-radius: 12px;
+      color: #1e3a8a;
+      margin-top: 12px;
+    }
+
+    .warning {
+      background: #fff7ed;
+      border-left: 5px solid #f97316;
+      padding: 14px 16px;
+      border-radius: 12px;
+      color: #7c2d12;
+      margin-top: 12px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #64748b;
+      margin-top: 30px;
+      padding: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto;
+      }
+
+      .content {
+        padding: 22px;
+      }
+
+      .hero h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">🚀</div>
+        <div>
+          <h1>MeetNova</h1>
+          <p>Documentation</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#start">Start</a>
+        <a href="#features">Features</a>
+        <a href="#requirements">Technical Requirements</a>
+        <a href="#structure">Project Structure</a>
+        <a href="#backend">Backend Installation</a>
+        <a href="#frontend">Frontend Installation</a>
+        <a href="#env">Environment Setup</a>
+        <a href="#translation">Translation Setup</a>
+        <a href="#webrtc">WebRTC Notes</a>
+        <a href="#demo">Demo Mode</a>
+        <a href="#deployment">Deployment</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#roadmap">Upcoming V2</a>
+        <a href="#support">Support</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <div class="hero" id="start">
+        <span class="badge">Premium WebRTC Video Call Script</span>
+        <h2>MeetNova Documentation</h2>
+        <p>
+          Thank you for purchasing MeetNova. This documentation explains how to install,
+          configure, run, and customize the MeetNova video calling application.
+        </p>
+      </div>
+
+      <section id="features">
+        <h3>Features</h3>
+        <ul>
+          <li>Premium React + Vite frontend interface</li>
+          <li>Node.js + Express backend</li>
+          <li>Socket.io based realtime signaling</li>
+          <li>WebRTC video call support</li>
+          <li>Room ID based joining system</li>
+          <li>Camera and microphone controls</li>
+          <li>Screen sharing support</li>
+          <li>WhatsApp-style realtime chat</li>
+          <li>Emoji picker, chat save, clear, and upload support</li>
+          <li>Room sharing with copy link and QR-ready UI</li>
+          <li>Settings panel with device selection</li>
+          <li>Demo remote user mode for preview</li>
+          <li>Translation-ready chat system</li>
+          <li>Privacy policy agreement flow</li>
+        </ul>
+      </section>
+
+      <section id="requirements">
+        <h3>Technical Requirements</h3>
+        <table>
+          <tr>
+            <th>Requirement</th>
+            <th>Version / Details</th>
+          </tr>
+          <tr>
+            <td>Node.js</td>
+            <td>18 or higher recommended</td>
+          </tr>
+          <tr>
+            <td>NPM</td>
+            <td>Latest stable version</td>
+          </tr>
+          <tr>
+            <td>Frontend</td>
+            <td>React + Vite</td>
+          </tr>
+          <tr>
+            <td>Backend</td>
+            <td>Node.js, Express, Socket.io</td>
+          </tr>
+          <tr>
+            <td>Browser</td>
+            <td>Chrome, Edge, Brave recommended</td>
+          </tr>
+        </table>
+
+        <div class="warning">
+          WebRTC requires HTTPS in production. Localhost works for development.
+        </div>
+      </section>
+
+      <section id="structure">
+        <h3>Project Structure</h3>
+        <pre>MeetNova/
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   ├── utils/
+│   │   ├── data/
+│   │   ├── App.jsx
+│   │   └── index.css
+│   └── package.json
+│
+├── server/
+│   ├── index.js
+│   ├── package.json
+│   └── .env.example
+│
+├── documentation/
+│   └── index.html
+│
+└── README.md</pre>
+      </section>
+
+      <section id="backend">
+        <h3>Backend Installation</h3>
+        <p>Open the project folder in terminal and run:</p>
+        <pre>cd server
+npm install
+npm run dev</pre>
+
+        <p>Backend default URL:</p>
+        <pre>http://localhost:5000</pre>
+      </section>
+
+      <section id="frontend">
+        <h3>Frontend Installation</h3>
+        <p>Open another terminal and run:</p>
+        <pre>cd client
+npm install
+npm run dev</pre>
+
+        <p>Frontend default URL:</p>
+        <pre>http://localhost:5173</pre>
+      </section>
+
+      <section id="env">
+        <h3>Environment Setup</h3>
+        <p>Create a <strong>.env</strong> file inside the server folder.</p>
+
+        <pre>PORT=5000
+CLIENT_URL=http://localhost:5173
+GOOGLE_TRANSLATE_API_KEY=YOUR_GOOGLE_TRANSLATE_API_KEY</pre>
+
+        <div class="note">
+          If Google Translate API key is not added, the project can still run using demo translation mode.
+        </div>
+      </section>
+
+      <section id="translation">
+        <h3>Translation Setup</h3>
+        <p>
+          MeetNova includes a translation-ready chat system. For production usage,
+          connect a Google Translate API key in the server .env file.
+        </p>
+
+        <ol>
+          <li>Create a Google Cloud project</li>
+          <li>Enable Cloud Translation API</li>
+          <li>Create an API key</li>
+          <li>Add the key in server/.env</li>
+          <li>Restart the backend server</li>
+        </ol>
+
+        <pre>GOOGLE_TRANSLATE_API_KEY=YOUR_KEY_HERE</pre>
+      </section>
+
+      <section id="webrtc">
+        <h3>WebRTC Notes</h3>
+        <p>
+          MeetNova uses Socket.io for signaling and WebRTC for video communication.
+          A public STUN server is used for peer connection.
+        </p>
+
+        <div class="warning">
+          For production-level worldwide calling, a TURN server is recommended.
+        </div>
+      </section>
+
+      <section id="demo">
+        <h3>Demo Mode</h3>
+        <p>
+          MeetNova includes a demo remote user card. This helps buyers and reviewers
+          preview the call interface even when only one participant is available.
+        </p>
+
+        <div class="note">
+          Real multi-user video works when two or more users join the same room.
+        </div>
+      </section>
+
+      <section id="deployment">
+        <h3>Deployment Guide</h3>
+        <h4>Frontend Deployment</h4>
+        <p>You can deploy the client folder to Netlify or Vercel.</p>
+        <pre>cd client
+npm run build</pre>
+
+        <h4>Backend Deployment</h4>
+        <p>You can deploy the server folder to Render, Railway, or any Node.js hosting provider.</p>
+        <pre>npm install
+npm start</pre>
+
+        <div class="note">
+          Update VITE_BACKEND_URL in the frontend environment when using a hosted backend.
+        </div>
+      </section>
+
+      <section id="troubleshooting">
+        <h3>Troubleshooting</h3>
+
+        <table>
+          <tr>
+            <th>Issue</th>
+            <th>Solution</th>
+          </tr>
+          <tr>
+            <td>Camera not opening</td>
+            <td>Allow camera permission and use Chrome/Edge browser.</td>
+          </tr>
+          <tr>
+            <td>Remote video not visible</td>
+            <td>Make sure both users joined the same Room ID and backend server is running.</td>
+          </tr>
+          <tr>
+            <td>Chat not syncing</td>
+            <td>Check Socket.io backend URL and server terminal.</td>
+          </tr>
+          <tr>
+            <td>Translation not working</td>
+            <td>Add Google Translate API key or use demo translation mode.</td>
+          </tr>
+          <tr>
+            <td>Production video issue</td>
+            <td>Use HTTPS and configure a TURN server.</td>
+          </tr>
+        </table>
+      </section>
+
+      <section id="roadmap">
+        <h3>Upcoming V2 Features</h3>
+        <ul>
+          <li>AI meeting summary</li>
+          <li>Admin / host control panel</li>
+          <li>Recording feature</li>
+          <li>Authentication system</li>
+          <li>Meeting history</li>
+          <li>Advanced WebRTC production mode</li>
+          <li>Google Translate integration</li>
+        </ul>
+
+        <div class="note">
+          These features are planned for future updates and are not required for the current version.
+        </div>
+      </section>
+
+      <section id="support">
+        <h3>Support</h3>
+        <p>If you need help, contact:</p>
+        <pre>Email: vjsinnu75@gmail.com</pre>
+        <p>Please include your purchase details and a clear explanation of the issue.</p>
+      </section>
+
+      <div class="footer">
+        MeetNova Documentation · Developed by SINNU V J
+      </div>
+    </main>
+  </div>
+</body>
+</html>
