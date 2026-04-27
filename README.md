@@ -142,6 +142,7 @@ Real multi-user WebRTC functionality works when multiple users join the same roo
 - Recording feature  
 - Advanced WebRTC production mode  
 - Authentication system  
+- Google Translate Integrated
 
 ---
 
